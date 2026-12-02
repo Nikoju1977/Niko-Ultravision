@@ -1345,3 +1345,8 @@ footer { text-align: center; color: #52657e; font-size: .75rem; padding: 24px 0 
   border: 1px solid rgba(88, 231, 165, .24);
   background: rgba(88, 231, 165, .08);
 }
+
+/* Studio Niko Cinematic System v2 — native CSS */
+:root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
+:root{color:var(--sn-text);background:var(--sn-bg)}body{background:radial-gradient(circle at 15% 0%,#173543 0%,transparent 42%),var(--sn-bg)}.panel,.truth-panel{background:linear-gradient(145deg,#142c36,var(--sn-panel));border-color:var(--sn-line);border-radius:var(--sn-radius)}.eyebrow,.kicker{color:var(--sn-accent)}.subtitle,.dropzone-empty{color:var(--sn-muted)}.upload-glyph{color:var(--sn-gold);background:var(--sn-panel);border:1px solid var(--sn-line)}.dropzone{border-color:var(--sn-line)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sn-gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:focus-visible{transition:none}}
