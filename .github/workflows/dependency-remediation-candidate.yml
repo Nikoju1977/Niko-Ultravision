@@ -1,0 +1,28 @@
+name: UltraVision dependency remediation candidate
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Resolve patched dependency lock without lifecycle scripts
+        run: npm audit fix --package-lock-only --ignore-scripts
+      - name: Record exact candidate patch
+        if: always()
+        run: |
+          git diff -- package.json package-lock.json
+      - name: Verify the new lock and security audit
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --audit-level=high
+          npm run build
